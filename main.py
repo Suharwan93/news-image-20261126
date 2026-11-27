@@ -1,34 +1,40 @@
 #!/usr/bin/env python3
-"""Grader entrypoint: drop the finished picture into the output folder.
+"""Hand the finished picture to the grader.
 
-The grader runs this file with plain Python 3.13 and the standard
-library only, so it imports nothing else. All it does is copy the
-entry.png that draw.py painted from news.json to /output/entry.png,
-where the grader reads it. Point MAKEFUN_OUTPUT_DIR somewhere else
-to try it locally without touching /output.
+This is the file the grader executes. It only uses the standard
+library, and its whole job is to place entry.png where the grader
+looks for it: /output/entry.png. When MAKEFUN_OUTPUT_DIR is set,
+the picture goes there instead, which is how you try it out on
+your own machine.
 
-The copy is byte for byte, so the picture is exactly the one that
-was checked in. Nothing here is random and nothing reads the clock.
+The picture itself is painted ahead of time by draw.py; this file
+never draws anything, it only copies bytes, so the result is
+always identical to the checked-in image.
 """
 
 import os
 import shutil
 import sys
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = Path(__file__).resolve().parent
+
+
+def place_picture():
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination.mkdir(parents=True, exist_ok=True)
+    picture = ROOT / "entry.png"
+    target = destination / "entry.png"
+    shutil.copyfile(picture, target)
+    size = target.stat().st_size
+    print(f"Wrote {target} ({size} bytes)")
+    assert size <= 1024 * 1024, "entry.png must be <= 1 MiB"
 
 
 def main():
-    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(target_dir, exist_ok=True)
-    source = os.path.join(HERE, "entry.png")
-    target = os.path.join(target_dir, "entry.png")
-    shutil.copyfile(source, target)
-    size = os.path.getsize(target)
-    print(f"Wrote {target} ({size} bytes)")
-    assert size <= 1024 * 1024, "entry.png must be <= 1 MiB"
+    place_picture()
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
