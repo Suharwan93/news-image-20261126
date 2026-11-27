@@ -1,0 +1,44 @@
+{
+  "date": "Thursday, 26 November 2026",
+  "lead": {
+    "headline": "Iranian Drones Kill Two Italians in Kuwait",
+    "summary": "An Iranian drone strike on an air-defence site in Kuwait killed two Rheinmetall Italia technicians; two tankers were also hit in the Strait of Hormuz.",
+    "tag": "MIDDLE EAST"
+  },
+  "sources": "Sources: DW  •  BBC  •  AP  •  Al Jazeera  •  Reuters  —  Real reporting, 26 Nov 2026",
+  "stories": [
+    {
+      "headline": "EU Leaders Deadlocked on €1.78 Trillion Budget",
+      "summary": "The two-day EU budget summit opened with a deal seen as virtually zero; Spain's Pablo Hernández de Cos is set to lead the ECB.",
+      "tag": "EUROPE"
+    },
+    {
+      "headline": "Congo Ebola Outbreak Passes 12,000 Cases",
+      "summary": "Nearly half of the 12,021 confirmed cases have died in the fastest-growing Ebola outbreak on record.",
+      "tag": "HEALTH"
+    },
+    {
+      "headline": "Israel Kills Hamas Deputy Minister in Gaza",
+      "summary": "Khaled Abu Nada was killed in a dawn strike in Deir al-Balah; Israel threatened to displace one million Palestinians.",
+      "tag": "GAZA"
+    },
+    {
+      "headline": "Beijing and Brasília Reject New US Tariffs",
+      "summary": "China called the US overcapacity claim political manipulation; Brazil called duties on Embraer jets unacceptable.",
+      "tag": "TRADE"
+    },
+    {
+      "headline": "Nor'easter Grounds Macy's Parade for First Time",
+      "summary": "The Thanksgiving parade was postponed to Saturday as a nor'easter hit the East Coast; New York declared an emergency.",
+      "tag": "USA"
+    },
+    {
+      "headline": "Blast Hits Bangkok Oil Refinery",
+      "summary": "An explosion and fire at Bangchak's Phra Khanong refinery injured seven, four critically, halting production.",
+      "tag": "ASIA"
+    }
+  ],
+  "subtitle": "WORLD NEWS IN BRIEF",
+  "ticker": "Brent $96.57  •  Houthis hit Jazan refinery  •  Serbia votes Dec 27",
+  "title": "THE WORLD IN ONE IMAGE"
+}
