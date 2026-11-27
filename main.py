@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Entry point for the make.fun news-image-20261126 bounty.
+"""Grader entrypoint: drop the finished picture into the output folder.
 
-Standard library only: copies the entry image (entry.png, rendered by
-draw.py from the sourced news in news.json) to /output/entry.png,
-where the grader reads it. Deterministic: the same file is copied on
-every run, so two runs write identical bytes.
+The grader runs this file with plain Python 3.13 and the standard
+library only, so it imports nothing else. All it does is copy the
+entry.png that draw.py painted from news.json to /output/entry.png,
+where the grader reads it. Point MAKEFUN_OUTPUT_DIR somewhere else
+to try it locally without touching /output.
 
-Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for
-/output:
-    mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+The copy is byte for byte, so the picture is exactly the one that
+was checked in. Nothing here is random and nothing reads the clock.
 """
 
 import os
@@ -19,13 +19,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    src = os.path.join(HERE, "entry.png")
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
-    size = os.path.getsize(dst)
-    print(f"Wrote {dst} ({size} bytes)")
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target_dir, exist_ok=True)
+    source = os.path.join(HERE, "entry.png")
+    target = os.path.join(target_dir, "entry.png")
+    shutil.copyfile(source, target)
+    size = os.path.getsize(target)
+    print(f"Wrote {target} ({size} bytes)")
     assert size <= 1024 * 1024, "entry.png must be <= 1 MiB"
     return 0
 
